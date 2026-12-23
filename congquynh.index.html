@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cống Quỳnh • Luyện Thuyết Trình Cùng Trạng Nhí AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Be Vietnam Pro for friendly Duolingo-like rounded Vietnamese typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'Nunito', 'sans-serif'],
+                        display: ['Nunito', '"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF5EB',
+                        beige: '#F5EBD6',
+                        beigeDark: '#E6D7BA',
+                        sunny: '#FACC15',
+                        sunnyDark: '#EAB308',
+                        amberWarm: '#F59E0B',
+                        amberDeep: '#D97706',
+                        charcoal: '#292524',
+                        stoneSoft: '#78716C',
+                        jade: '#10B981',
+                        jadeDark: '#059669',
+                        coral: '#F43F5E',
+                        coralDark: '#E11D48',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF5EB;
+            color: #292524;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* Duolingo-style 3D tactile buttons */
+        .btn-3d {
+            transition: transform 0.08s ease, border-bottom-width 0.08s ease, box-shadow 0.08s ease;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 1px !important;
+        }
+
+        .btn-sunny {
+            background: #FACC15;
+            color: #292524;
+            border-bottom: 4px solid #CA8A04;
+        }
+        .btn-sunny:hover:not(:disabled) {
+            background: #FDE047;
+        }
+
+        .btn-amber {
+            background: #F59E0B;
+            color: #FFFFFF;
+            border-bottom: 4px solid #B45309;
+        }
+        .btn-amber:hover:not(:disabled) {
+            background: #FB923C;
+        }
+
+        .btn-white {
+            background: #FFFFFF;
+            color: #292524;
+            border: 2px solid #E6D7BA;
+            border-bottom: 4px solid #D6C3A0;
+        }
+        .btn-white:hover:not(:disabled) {
+            background: #FFFDF9;
+        }
+
+        .btn-jade {
+            background: #10B981;
+            color: #FFFFFF;
+            border-bottom: 4px solid #047857;
+        }
+        .btn-coral {
+            background: #F43F5E;
+            color: #FFFFFF;
+            border-bottom: 4px solid #BE123C;
+        }
+
+        /* Tactile Gamified Cards */
+        .card-3d {
+            background: #FFFFFF;
+            border: 2px solid #EFE4CE;
+            border-bottom: 5px solid #E2D2B5;
+            border-radius: 1.5rem;
+        }
+
+        /* Subtle float animation for the Trạng Quỳnh mascot */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+
+        /* Audio waveform bar animation */
+        @keyframes waveBar {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+        .wave-bar {
+            animation: waveBar 0.9s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 3D Perspective Stage Mockups for Pro Debate */
+        .stage-perspective {
+            perspective: 900px;
+        }
+        .stage-floor {
+            transform: rotateX(55deg);
+            transform-origin: bottom center;
+        }
+        .screen-fade-in {
+            animation: fadeInUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Progress bar fill transition */
+        .score-fill {
+            transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Safe bottom spacing for mobile nav */
+        .pb-safe-nav {
+            padding-bottom: 5.5rem;
+        }
+        @media (min-width: 768px) {
+            .pb-safe-nav {
+                padding-bottom: 2.5rem;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row selection:bg-sunny selection:text-charcoal">
+
+    <!-- DESKTOP SIDEBAR NAVIGATION (Hidden on mobile) -->
+    <aside class="hidden md:flex flex-col w-64 shrink-0 bg-white border-r-2 border-beigeDark p-5 sticky top-0 h-screen justify-between z-30">
+        <div>
+            <!-- Brand Logo -->
+            <button onclick="navigate('home')" class="flex items-center gap-3 w-full text-left mb-8 group">
+                <div class="w-12 h-12 rounded-2xl bg-sunny flex items-center justify-center border-b-4 border-sunnyDark shadow-sm group-hover:scale-105 transition-transform overflow-hidden p-0.5">
+                    <div class="w-full h-full mascot-slot" data-size="small"></div>
+                </div>
+                <div>
+                    <h1 class="font-display font-black text-2xl text-charcoal tracking-tight leading-none">Cống Quỳnh</h1>
+                    <span class="text-[11px] font-bold text-amberDeep uppercase tracking-wider">Luyện nói cùng AI</span>
+                </div>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav class="space-y-2">
+                <button onclick="navigate('home')" data-nav="home" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-colors bg-beige text-charcoal border-2 border-sunny">
+                    <span class="text-xl">🏠</span> Trang chủ
+                </button>
+                <button onclick="navigate('growth')" data-nav="growth" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-colors text-stoneSoft hover:bg-cream border-2 border-transparent">
+                    <span class="text-xl">🌱</span> Growth Daily
+                </button>
+                <button onclick="navigate('debate')" data-nav="debate" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-colors text-stoneSoft hover:bg-cream border-2 border-transparent">
+                    <span class="text-xl">🎤</span> Pro Debate
+                </button>
+                <button onclick="openRecap()" data-nav="recap" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-colors text-stoneSoft hover:bg-cream border-2 border-transparent">
+                    <span class="text-xl">🎬</span> Hành trình tháng
+                </button>
+            </nav>
+        </div>
+
+        <!-- VNPT AI Ready Status Card -->
+        <div class="bg-cream border-2 border-beigeDark rounded-2xl p-3.5">
+            <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-jade animate-pulse"></span>
+                <span class="text-xs font-extrabold text-charcoal">MVP Vòng 1 • Live Demo</span>
+            </div>
+            <p class="text-[11px] text-stoneSoft leading-relaxed">
+                Đã dựng sẵn <strong>ổ cắm chờ (Adapter)</strong> kết nối <strong>VNPT SmartVoice & LLM</strong> cho Vòng 2.
+            </p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+        <!-- TOP STICKY BAR (Mobile & Desktop) -->
+        <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b-2 border-beigeDark px-4 md:px-8 py-3">
+            <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+                <!-- Mobile Brand -->
+                <button onclick="navigate('home')" class="flex md:hidden items-center gap-2">
+                    <div class="w-9 h-9 rounded-xl bg-sunny flex items-center justify-center border-b-2 border-sunnyDark overflow-hidden">
+                        <div class="w-full h-full mascot-slot" data-size="small"></div>
+                    </div>
+                    <span class="font-display font-black text-lg text-charcoal">Cống Quỳnh</span>
+                </button>
+
+                <!-- Desktop Greeting Breadcrumb -->
+                <div class="hidden md:flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amberDeep text-xs font-bold">
+                        ✨ MVP • Sẵn sàng kết nối VNPT AI
+                    </span>
+                </div>
+
+                <!-- Gamification Stats: Streak & XP -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="showToast('Chuỗi luyện nói liên tục 7 ngày! Đừng để tắt lửa nhé 🔥')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-orange-50 border-2 border-orange-200 font-display font-extrabold text-sm text-orange-600 btn-3d">
+                        <span>🔥</span> <span id="streak-count">7</span>
+                    </button>
+                    <button onclick="showToast('Điểm kinh nghiệm (XP) tích lũy từ các bài luyện nói!')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-amber-50 border-2 border-sunny font-display font-extrabold text-sm text-amberDeep btn-3d">
+                        <span>⭐</span> <span id="stat-xp">420</span> <span class="hidden sm:inline text-xs font-bold">XP</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- DYNAMIC SCREENS CONTAINER -->
+        <main class="flex-1 px-4 md:px-8 py-5 md:py-8 pb-safe-nav max-w-4xl w-full mx-auto">
+
+            <!-- ========================================================= -->
+            <!-- SCREEN 1: HOME / DASHBOARD                                -->
+            <!-- ========================================================= -->
+            <section id="screen-home" class="screen-fade-in space-y-6">
+                <!-- Mascot Welcome Hero Card -->
+                <div class="card-3d p-5 md:p-7 bg-gradient-to-br from-white via-[#FFFDF5] to-beige relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-sunny/25 pointer-events-none"></div>
+                    <div class="flex flex-col sm:flex-row items-center gap-5 relative z-10">
+                        <div class="w-28 h-28 md:w-36 md:h-36 shrink-0 animate-float">
+                            <div class="w-full h-full mascot-slot" data-size="large"></div>
+                        </div>
+                        <div class="text-center sm:text-left space-y-2.5 flex-1">
+                            <span class="inline-flex md:hidden items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amberDeep text-[11px] font-bold">
+                                MVP • Sẵn sàng kết nối VNPT AI
+                            </span>
+                            <h2 class="font-display font-black text-2xl md:text-3xl text-charcoal leading-tight">
+                                Chào sĩ tử! Hôm nay luyện nói gì nào?
+                            </h2>
+                            <p id="mascot-tip" class="text-sm md:text-base text-stoneSoft font-medium leading-relaxed">
+                                “Nói hay không bằng nói gọn, ngắt nghỉ đúng lúc là nắm chắc trái tim giám khảo!” — <strong class="text-amberDeep">Trạng Nhí Quỳnh</strong>
+                            </p>
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+                                <button onclick="startQuickPractice()" class="btn-3d btn-sunny px-5 py-2.5 rounded-2xl font-display font-extrabold text-sm md:text-base">
+                                    🎙️ Luyện nói ngay (2 phút)
+                                </button>
+                                <button onclick="openRecap()" class="btn-3d btn-white px-4 py-2.5 rounded-2xl font-display font-bold text-sm">
+                                    🎬 Xem lại tháng 12
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Core Mode Selection Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+                    <!-- Mode 1: Growth Daily -->
+                    <div onclick="navigate('growth')" class="card-3d p-5 cursor-pointer hover:border-sunny transition-all group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <div class="w-14 h-14 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
+                                    🌱
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-100 text-jadeDark text-xs font-extrabold">
+                                    Hằng ngày • Duolingo
+                                </span>
+                            </div>
+                            <h3 class="font-display font-black text-xl text-charcoal mb-1.5">Growth Daily</h3>
+                            <p class="text-sm text-stoneSoft leading-relaxed mb-4">
+                                Luyện nói theo chủ đề ngẫu nhiên từ <strong>Dễ → Trung bình → Khó</strong>. Duy trì chuỗi ngày lửa 🔥 và nhận video xâu chuỗi hành trình cuối mỗi tháng.
+                            </p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between text-xs font-bold text-stoneSoft">
+                                <span>Tiến độ tháng 12</span>
+                                <span class="text-jadeDark">Ngày 18 / 30</span>
+                            </div>
+                            <div class="w-full h-3 bg-beige rounded-full overflow-hidden">
+                                <div class="h-full bg-jade rounded-full" style="width: 60%"></div>
+                            </div>
+                            <div class="pt-1 flex items-center justify-between font-display font-extrabold text-sm text-amberDeep">
+                                <span>Vào bản đồ chủ đề</span>
+                                <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mode 2: Pro Debate -->
+                    <div onclick="navigate('debate')" class="card-3d p-5 cursor-pointer hover:border-amberWarm transition-all group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <div class="w-14 h-14 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
+                                    🎤
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-amber-100 text-amberDeep text-xs font-extrabold">
+                                    Thi đấu • 3D & Sự cố
+                                </span>
+                            </div>
+                            <h3 class="font-display font-black text-xl text-charcoal mb-1.5">Pro Debate</h3>
+                            <p class="text-sm text-stoneSoft leading-relaxed mb-4">
+                                Mô phỏng <strong>Phòng họp, Sân khấu, Bàn giám khảo</strong> kèm tiếng xào xạc & vỗ tay. AI hỏi đáp 1:1 và bài tập xử lý <strong>tình huống sự cố</strong>.
+                            </p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-cream border border-beigeDark text-[11px] font-bold text-charcoal">Phỏng vấn</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cream border border-beigeDark text-[11px] font-bold text-charcoal">Làm MC</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-[11px] font-bold text-coralDark">Quên lời • Mất mic</span>
+                            </div>
+                            <div class="pt-1 flex items-center justify-between font-display font-extrabold text-sm text-amberDeep">
+                                <span>Chọn sân khấu & thi đấu</span>
+                                <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Recap Teaser Card -->
+                <div onclick="openRecap()" class="card-3d p-4 md:p-5 bg-gradient-to-r from-[#292524] to-[#44403C] text-white border-stone-900 border-b-[#1C1917] cursor-pointer hover:brightness-105 transition">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-sunny text-charcoal flex items-center justify-center text-2xl font-black shrink-0 border-b-4 border-amberDeep">
+                                ▶
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-extrabold uppercase tracking-wider text-sunny">Nhìn lại hành trình tháng 12</div>
+                                <h4 class="font-display font-black text-base md:text-lg leading-snug">Video xâu chuỗi Ngày 1 → Ngày 30</h4>
+                                <p class="text-xs text-stone-300 mt-0.5">So sánh trực tiếp giọng nói, từ thừa và ngôn ngữ cơ thể qua Camera!</p>
+                            </div>
+                        </div>
+                        <span class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-white/15 font-display font-bold text-xs shrink-0">
+                            Xem Recap ✨
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Daily Reminder Toggle Card -->
+                <div class="card-3d p-4 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-beige flex items-center justify-center text-xl">⏰</div>
+                        <div>
+                            <h4 class="font-display font-extrabold text-sm text-charcoal">Nhắc nhở luyện nói mỗi ngày</h4>
+                            <p class="text-xs text-stoneSoft">Gửi lời nhắn vui vẻ từ Cống Quỳnh lúc <strong>20:00</strong> tối</p>
+                        </div>
+                    </div>
+                    <button id="reminder-toggle" onclick="toggleReminder()" class="w-14 h-8 rounded-full bg-jade p-1 transition-colors relative shrink-0" aria-label="Bật tắt nhắc nhở">
+                        <span id="reminder-knob" class="block w-6 h-6 rounded-full bg-white shadow-md transform translate-x-6 transition-transform"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SCREEN 2: GROWTH DAILY (Duolingo-style Topic Path)        -->
+            <!-- ========================================================= -->
+            <section id="screen-growth" class="hidden screen-fade-in space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <button onclick="navigate('home')" class="text-xs font-extrabold text-amberDeep hover:underline mb-1 inline-flex items-center gap-1">
+                            ← Quay lại trang chủ
+                        </button>
+                        <h2 class="font-display font-black text-2xl md:text-3xl text-charcoal">🌱 Growth Daily</h2>
+                        <p class="text-sm text-stoneSoft">Chọn chủ đề theo lộ trình để giữ lửa chuỗi luyện nói mỗi ngày.</p>
+                    </div>
+                    <button onclick="pickRandomTopic()" class="btn-3d btn-sunny px-4 py-2.5 rounded-2xl font-display font-extrabold text-sm shrink-0">
+                        🎲 Chủ đề ngẫu nhiên
+                    </button>
+                </div>
+
+                <!-- Difficulty Legend -->
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-jadeDark text-xs font-extrabold">● Dễ (Khởi động)</span>
+                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amberDeep text-xs font-extrabold">● Trung bình (Tăng tốc)</span>
+                    <span class="px-3 py-1 rounded-full bg-rose-100 text-coralDark text-xs font-extrabold">● Khó (Bứt phá)</span>
+                </div>
+
+                <!-- Gamified Winding Path -->
+                <div class="card-3d p-5 md:p-8 bg-gradient-to-b from-white to-cream relative">
+                    <div id="growth-path-list" class="max-w-md mx-auto space-y-5">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SCREEN 3: PRO DEBATE (3D Environment & Crisis Drills)     -->
+            <!-- ========================================================= -->
+            <section id="screen-debate" class="hidden screen-fade-in space-y-6">
+                <div>
+                    <button onclick="navigate('home')" class="text-xs font-extrabold text-amberDeep hover:underline mb-1 inline-flex items-center gap-1">
+                        ← Quay lại trang chủ
+                    </button>
+                    <h2 class="font-display font-black text-2xl md:text-3xl text-charcoal">🎤 Pro Debate</h2>
+                    <p class="text-sm text-stoneSoft">Mô phỏng không gian thi đấu thật, tiếng ồn khán giả và tình huống sự cố bất ngờ.</p>
+                </div>
+
+                <!-- Step 1: Choose 3D-inspired Environment -->
+                <div class="space-y-3">
+                    <h3 class="font-display font-extrabold text-base text-charcoal flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-sunny text-charcoal text-xs flex items-center justify-center font-black">1</span>
+                        Chọn không gian mô phỏng 3D
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button onclick="selectEnv('stage')" id="env-stage" class="env-card card-3d p-4 text-left border-sunny bg-amber-50/60 transition-all">
+                            <div class="h-24 rounded-xl bg-gradient-to-b from-[#3B2F2F] to-[#1F1A1A] mb-3 relative overflow-hidden stage-perspective flex flex-col items-center justify-end p-2 border border-amber-500/40">
+                                <div class="w-16 h-12 rounded-t-full bg-sunny/25 blur-md absolute -top-2"></div>
+                                <div class="text-3xl relative z-10 mb-1">🎙️</div>
+                                <div class="w-full h-8 bg-amber-900/60 stage-floor rounded-t-lg border-t border-sunny/50"></div>
+                            </div>
+                            <h4 class="font-display font-black text-sm text-charcoal">Sân khấu lớn</h4>
+                            <p class="text-xs text-stoneSoft mt-0.5">Ánh đèn & 300 khán giả phía dưới</p>
+                        </button>
+
+                        <button onclick="selectEnv('boardroom')" id="env-boardroom" class="env-card card-3d p-4 text-left transition-all">
+                            <div class="h-24 rounded-xl bg-gradient-to-b from-[#E8DFCE] to-[#D4C5AA] mb-3 relative overflow-hidden stage-perspective flex flex-col items-center justify-end p-2">
+                                <div class="text-3xl relative z-10 mb-1">🏢</div>
+                                <div class="w-full h-8 bg-stone-700/20 stage-floor rounded-t-lg border-t border-white"></div>
+                            </div>
+                            <h4 class="font-display font-black text-sm text-charcoal">Phòng họp</h4>
+                            <p class="text-xs text-stoneSoft mt-0.5">Hội đồng chuyên gia & đối tác</p>
+                        </button>
+
+                        <button onclick="selectEnv('judges')" id="env-judges" class="env-card card-3d p-4 text-left transition-all">
+                            <div class="h-24 rounded-xl bg-gradient-to-b from-[#FFF3C4] to-[#FDE68A] mb-3 relative overflow-hidden stage-perspective flex flex-col items-center justify-end p-2">
+                                <div class="text-3xl relative z-10 mb-1">⚖️</div>
+                                <div class="w-full h-8 bg-amber-600/20 stage-floor rounded-t-lg border-t border-amber-500/40"></div>
+                            </div>
+                            <h4 class="font-display font-black text-sm text-charcoal">Bàn giám khảo 1:1</h4>
+                            <p class="text-xs text-stoneSoft mt-0.5">Phỏng vấn & phản biện trực diện</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Crisis Drills (Tình huống sự cố) -->
+                <div class="space-y-3">
+                    <h3 class="font-display font-extrabold text-base text-charcoal flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-sunny text-charcoal text-xs flex items-center justify-center font-black">2</span>
+                        Chọn bài tập hoặc Tình huống sự cố
+                    </h3>
+                    <div id="crisis-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SCREEN 4: PRACTICE ROOM (Camera + Mic + Live Transcript)  -->
+            <!-- ========================================================= -->
+            <section id="screen-practice" class="hidden screen-fade-in space-y-4">
+                <!-- Practice Top Header -->
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="exitPractice()" class="btn-3d btn-white px-3.5 py-2 rounded-xl font-bold text-xs">
+                        ← Thoát
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <span id="practice-mode-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amberDeep text-xs font-extrabold">
+                            Growth Daily
+                        </span>
+                        <span id="practice-timer" class="px-3 py-1 rounded-full bg-charcoal text-white font-display font-black text-sm tabular-nums">
+                            00:00
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic / Crisis Prompt Card -->
+                <div id="practice-prompt-card" class="card-3d p-4 md:p-5 bg-white">
+                    <div id="crisis-alert-banner" class="hidden mb-3 px-3.5 py-2 rounded-xl bg-rose-50 border-2 border-coral text-coralDark text-xs font-extrabold flex items-center gap-2 animate-pulse">
+                        <span>🚨</span>
+                        <span id="crisis-alert-text">SỰ CỐ: Micro bị rè đột ngột!</span>
+                    </div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-amberDeep mb-1" id="practice-topic-level">Chủ đề hôm nay</div>
+                    <h2 id="practice-topic-title" class="font-display font-black text-lg md:text-xl text-charcoal leading-snug">
+                        Giới thiệu về bản thân trong 60 giây thật ấn tượng
+                    </h2>
+                    <p id="practice-topic-hint" class="text-xs text-stoneSoft mt-1.5">
+                        Gợi ý: Mỉm cười, nhìn thẳng camera, tránh dùng từ "à, ừm, kiểu như là".
+                    </p>
+                </div>
+
+                <!-- Camera Preview & Virtual Stage Container -->
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                    <!-- Camera / Stage Box -->
+                    <div class="lg:col-span-3 relative rounded-3xl overflow-hidden border-4 border-white shadow-lg bg-[#292524] aspect-[4/3] sm:aspect-video flex items-center justify-center">
+                        <!-- Real Webcam Video -->
+                        <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover transform -scale-x-100 hidden"></video>
+
+                        <!-- Fallback Animated Mascot / Stage View -->
+                        <div id="camera-fallback" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-[#3A322C] to-[#211C19]">
+                            <div class="w-24 h-24 sm:w-28 sm:h-28 mb-2 animate-float">
+                                <div class="w-full h-full mascot-slot" data-size="large"></div>
+                            </div>
+                            <p id="camera-status-text" class="text-xs sm:text-sm font-bold text-sunny">
+                                Chế độ Camera mô phỏng (Không gian Sân khấu)
+                            </p>
+                            <p class="text-[11px] text-stone-300 mt-1 max-w-xs">
+                                Bạn có thể bật camera thật bên dưới để AI theo dõi ngôn ngữ cơ thể & ánh mắt.
+                            </p>
+                        </div>
+
+                        <!-- Live Recording Indicator -->
+                        <div id="rec-badge" class="hidden absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-coral text-white text-xs font-extrabold shadow">
+                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                            ĐANG THU ÂM
+                        </div>
+
+                        <!-- Ambient Sound Status Overlay (Pro Debate) -->
+                        <div id="ambient-status" class="hidden absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur text-sunny text-[11px] font-bold">
+                            🔊 Tiếng xào xạc...
+                        </div>
+
+                        <!-- Body Language Mini Feedback Overlay -->
+                        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                            <div class="px-3 py-1.5 rounded-xl bg-black/55 backdrop-blur-sm text-white text-[11px] font-bold flex items-center gap-1.5">
+                                <span>👀</span> Ánh mắt: <span class="text-sunny" id="live-eye-status">Sẵn sàng</span>
+                            </div>
+                            <!-- Live Waveform -->
+                            <div id="waveform" class="hidden items-end gap-1 h-6 px-3 py-1 rounded-xl bg-black/55 backdrop-blur-sm">
+                                <span class="w-1 bg-sunny rounded-full h-full wave-bar" style="animation-delay:0s"></span>
+                                <span class="w-1 bg-sunny rounded-full h-full wave-bar" style="animation-delay:0.15s"></span>
+                                <span class="w-1 bg-sunny rounded-full h-full wave-bar" style="animation-delay:0.3s"></span>
+                                <span class="w-1 bg-sunny rounded-full h-full wave-bar" style="animation-delay:0.45s"></span>
+                                <span class="w-1 bg-sunny rounded-full h-full wave-bar" style="animation-delay:0.2s"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Live Transcript & Ambient Simulator -->
+                    <div class="lg:col-span-2 flex flex-col gap-3">
+                        <!-- Ambient Sound Controls (Shown mainly in Pro Debate) -->
+                        <div id="ambient-panel" class="card-3d p-3 bg-white hidden">
+                            <div class="text-[11px] font-extrabold text-charcoal mb-2 flex items-center justify-between">
+                                <span>🔊 Giả lập tiếng ồn sân khấu</span>
+                                <span class="text-stoneSoft font-semibold">Web Audio</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button onclick="playAmbientSound('murmur')" class="btn-3d btn-white py-1.5 px-1 rounded-xl text-[11px] font-bold">Xào xạc</button>
+                                <button onclick="playAmbientSound('applause')" class="btn-3d btn-white py-1.5 px-1 rounded-xl text-[11px] font-bold">Vỗ tay</button>
+                                <button onclick="playAmbientSound('glitch')" class="btn-3d bg-rose-50 border-2 border-rose-200 border-b-4 border-b-rose-300 text-coralDark py-1.5 px-1 rounded-xl text-[11px] font-bold">Sự cố mic</button>
+                            </div>
+                        </div>
+
+                        <!-- Live Transcript Box -->
+                        <div class="card-3d p-3.5 bg-white flex-1 flex flex-col min-h-[150px]">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-charcoal">📝 Bản gỡ băng trực tiếp (vi-VN)</span>
+                                <span id="stt-engine-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cream text-stoneSoft">Web Speech</span>
+                            </div>
+                            <div id="live-transcript" class="flex-1 text-sm text-stoneSoft leading-relaxed overflow-y-auto max-h-40 pr-1 italic">
+                                Bấm "Bắt đầu nói" để micro thu giọng của bạn, hoặc bấm "Dùng bài nói mẫu" để giám khảo test nhanh nhé!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Action Bar -->
+                <div class="card-3d p-3.5 bg-white flex flex-wrap items-center justify-center sm:justify-between gap-2.5">
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <button id="btn-record" onclick="toggleRecording()" class="btn-3d btn-sunny px-5 py-3 rounded-2xl font-display font-black text-sm flex items-center gap-2">
+                            <span id="btn-record-icon">🎙️</span>
+                            <span id="btn-record-text">Bắt đầu nói</span>
+                        </button>
+                        <button onclick="useSampleTranscript()" class="btn-3d btn-white px-3.5 py-3 rounded-2xl font-display font-bold text-xs">
+                            ✨ Dùng bài nói mẫu (Demo)
+                        </button>
+                        <button onclick="requestCameraAccess()" class="btn-3d btn-white px-3 py-3 rounded-2xl font-display font-bold text-xs" title="Bật/tắt Camera">
+                            📷 Camera
+                        </button>
+                    </div>
+                    <button id="btn-analyze" onclick="analyzeSpeech()" class="btn-3d btn-jade px-5 py-3 rounded-2xl font-display font-black text-sm">
+                        Hoàn thành & Chấm điểm →
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SCREEN 5: AI SCORING & FEEDBACK RESULTS                   -->
+            <!-- ========================================================= -->
+            <section id="screen-results" class="hidden screen-fade-in space-y-5">
+                <!-- Header Badge -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="font-display font-black text-2xl text-charcoal">📊 Kết quả phân tích</h2>
+                    <span class="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amberDeep text-[11px] font-extrabold">
+                        Chế độ Demo (Ổ cắm chờ VNPT SmartVoice / LLM)
+                    </span>
+                </div>
+
+                <!-- Overall Score + Mascot Reaction Card -->
+                <div class="card-3d p-5 bg-gradient-to-br from-white to-beige flex flex-col sm:flex-row items-center gap-5">
+                    <div class="w-24 h-24 shrink-0">
+                        <div class="w-full h-full mascot-slot" data-size="large"></div>
+                    </div>
+                    <div class="text-center sm:text-left flex-1">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-amberDeep">Đánh giá tổng quan từ Trạng Nhí</div>
+                        <h3 id="result-headline" class="font-display font-black text-2xl text-charcoal mt-0.5">
+                            Khá ấn tượng! Chỉ cần giảm bớt từ thừa thôi.
+                        </h3>
+                        <p id="result-summary" class="text-sm text-stoneSoft mt-1">
+                            Bạn đã hoàn thành bài nói với năng lượng tích cực. Nhận thêm <strong class="text-amberDeep">+35 XP</strong> vào chuỗi học hôm nay!
+                        </p>
+                    </div>
+                    <div class="w-24 h-24 rounded-3xl bg-sunny border-b-4 border-sunnyDark flex flex-col items-center justify-center shrink-0">
+                        <span class="text-3xl font-display font-black text-charcoal leading-none" id="result-overall">84</span>
+                        <span class="text-[11px] font-extrabold text-charcoal/80">/ 100 điểm</span>
+                    </div>
+                </div>
+
+                <!-- 4 Criteria Score Bars -->
+                <div class="card-3d p-5 bg-white space-y-4">
+                    <h3 class="font-display font-extrabold text-base text-charcoal">🎯 Chấm điểm 4 tiêu chí cốt lõi</h3>
+                    <div id="criteria-bars" class="space-y-3.5">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Transcript Filler Word Highlighting -->
+                <div class="card-3d p-5 bg-white space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-display font-extrabold text-base text-charcoal">🔍 Soi từ thừa & Tốc độ nói</h3>
+                        <div class="flex items-center gap-2 text-xs font-bold">
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-coralDark" id="filler-count-badge">4 từ thừa</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-jadeDark" id="wpm-badge">138 từ/phút</span>
+                        </div>
+                    </div>
+                    <div id="highlighted-transcript" class="p-4 rounded-2xl bg-cream border border-beigeDark text-sm leading-loose text-charcoal">
+                        <!-- Highlighted HTML inserted via JS -->
+                    </div>
+                    <p class="text-[11px] text-stoneSoft">
+                        * Mẹo: Các từ tô đỏ như <span class="px-1.5 py-0.5 rounded bg-rose-100 text-coralDark font-bold">à</span>, <span class="px-1.5 py-0.5 rounded bg-rose-100 text-coralDark font-bold">ừm</span>, <span class="px-1.5 py-0.5 rounded bg-rose-100 text-coralDark font-bold">kiểu như là</span> dễ làm giảm sự tự tin. Hãy thay bằng khoảng lặng 1 giây!
+                    </p>
+                </div>
+
+                <!-- 1:1 AI Judge Q&A (TTS Enabled) -->
+                <div id="judge-qa-card" class="card-3d p-5 bg-[#FFFBF0] border-sunny space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">🧑‍⚖️</span>
+                            <div>
+                                <h3 class="font-display font-black text-base text-charcoal">Giám khảo AI hỏi xoáy 1:1</h3>
+                                <p class="text-[11px] font-bold text-amberDeep">Mô phỏng VNPT LLM + VNPT SmartVoice TTS</p>
+                            </div>
+                        </div>
+                        <button onclick="speakJudgeQuestion()" class="btn-3d btn-sunny px-3.5 py-2 rounded-xl font-display font-extrabold text-xs flex items-center gap-1.5 shrink-0">
+                            🔊 Nghe câu hỏi
+                        </button>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border-2 border-beigeDark text-sm font-semibold text-charcoal leading-relaxed" id="judge-question-text">
+                        “Nếu ban giám khảo chỉ cho em đúng 1 câu để thuyết phục mọi người tin vào giải pháp của em, em sẽ nói gì?”
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="replyToJudge()" class="btn-3d btn-amber px-4 py-2 rounded-xl font-display font-extrabold text-xs">
+                            🎙️ Trả lời câu hỏi này
+                        </button>
+                        <button onclick="nextJudgeQuestion()" class="btn-3d btn-white px-4 py-2 rounded-xl font-display font-bold text-xs">
+                            Đổi câu hỏi khác
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bottom Action Buttons -->
+                <div class="flex flex-wrap gap-3 justify-center pt-1">
+                    <button onclick="retryPractice()" class="btn-3d btn-sunny px-6 py-3 rounded-2xl font-display font-black text-sm">
+                        🔄 Luyện lại bài này
+                    </button>
+                    <button onclick="navigate('home')" class="btn-3d btn-white px-6 py-3 rounded-2xl font-display font-extrabold text-sm">
+                        🏠 Về trang chủ
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR (Hidden on Desktop) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-beigeDark px-2 py-2 flex items-center justify-around z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+        <button onclick="navigate('home')" data-nav="home" class="nav-btn-mob flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-amberDeep font-extrabold">
+            <span class="text-xl leading-none">🏠</span>
+            <span class="text-[10px]">Trang chủ</span>
+        </button>
+        <button onclick="navigate('growth')" data-nav="growth" class="nav-btn-mob flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-stoneSoft font-bold">
+            <span class="text-xl leading-none">🌱</span>
+            <span class="text-[10px]">Daily</span>
+        </button>
+        <button onclick="navigate('debate')" data-nav="debate" class="nav-btn-mob flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-stoneSoft font-bold">
+            <span class="text-xl leading-none">🎤</span>
+            <span class="text-[10px]">Debate</span>
+        </button>
+        <button onclick="openRecap()" data-nav="recap" class="nav-btn-mob flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-stoneSoft font-bold">
+            <span class="text-xl leading-none">🎬</span>
+            <span class="text-[10px]">Hành trình</span>
+        </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- MONTHLY RECAP MODAL (Duolingo Story / Video Reel)         -->
+    <!-- ========================================================= -->
+    <div id="recap-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-[#292524] text-white rounded-3xl overflow-hidden shadow-2xl border-2 border-sunny/40 flex flex-col max-h-[90vh]">
+            <!-- Story Progress Bars -->
+            <div class="flex gap-1.5 p-3 pb-1">
+                <div class="h-1 flex-1 bg-white/25 rounded-full overflow-hidden"><div id="recap-bar-0" class="h-full bg-sunny transition-all duration-300" style="width:100%"></div></div>
+                <div class="h-1 flex-1 bg-white/25 rounded-full overflow-hidden"><div id="recap-bar-1" class="h-full bg-sunny transition-all duration-300" style="width:0%"></div></div>
+                <div class="h-1 flex-1 bg-white/25 rounded-full overflow-hidden"><div id="recap-bar-2" class="h-full bg-sunny transition-all duration-300" style="width:0%"></div></div>
+            </div>
+
+            <!-- Close Button -->
+            <div class="flex items-center justify-between px-4 py-2">
+                <span class="text-xs font-extrabold text-sunny tracking-wider uppercase">Cống Quỳnh Recap • Tháng 12</span>
+                <button onclick="closeRecap()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold text-sm">✕</button>
+            </div>
+
+            <!-- Story Slide Content -->
+            <div id="recap-slide-content" class="p-6 text-center flex-1 flex flex-col items-center justify-center space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Story Controls -->
+            <div class="p-4 flex items-center justify-between gap-3 bg-black/25">
+                <button onclick="prevRecapSlide()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-xs">← Trước</button>
+                <span id="recap-counter" class="text-xs font-bold text-stone-300">1 / 3</span>
+                <button onclick="nextRecapSlide()" id="recap-next-btn" class="btn-3d btn-sunny px-5 py-2.5 rounded-xl font-display font-extrabold text-xs">Tiếp →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ANALYZING LOADING OVERLAY                                 -->
+    <!-- ========================================================= -->
+    <div id="loading-overlay" class="hidden fixed inset-0 z-50 bg-cream/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-28 h-28 animate-bounce mb-4">
+            <div class="w-full h-full mascot-slot" data-size="large"></div>
+        </div>
+        <h3 class="font-display font-black text-2xl text-charcoal">Trạng Nhí đang chấm bài...</h3>
+        <p id="loading-step" class="text-sm text-stoneSoft font-semibold mt-2">
+            Đang chạy bộ phân tích giọng nói & soi từ thừa tiếng Việt
+        </p>
+    </div>
+
+    <!-- TOAST NOTIFICATION (Replaces alert) -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-charcoal text-white text-xs sm:text-sm font-bold shadow-xl border border-sunny/40 max-w-[90vw] text-center"></div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT ARCHITECTURE & VNPT AI ADAPTER                 -->
+    <!-- ========================================================= -->
+     <!-- Nút Đăng nhập ở góc trên bên phải -->
+<button id="btn-auth-open" onclick="document.getElementById('auth-modal').classList.remove('hidden')"
+  class="fixed top-4 right-4 z-50 bg-yellow-400 hover:bg-yellow-500 text-amber-950 font-bold px-4 py-2 rounded-full shadow-md text-sm">
+  Đăng nhập
+</button>
+
+<!-- Hộp thoại Đăng nhập / Đăng ký -->
+<div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-xl border-2 border-yellow-200">
+    <h2 class="text-xl font-extrabold text-amber-900 mb-1">Chào mừng đến Cống Quỳnh!</h2>
+    <p class="text-xs text-stone-500 mb-4">Đăng nhập để lưu chuỗi lửa và lịch sử luyện nói.</p>
+
+    <form onsubmit="event.preventDefault(); dangNhap();">
+  <input id="auth-email" name="email" type="email" autocomplete="email"
+    placeholder="Nhập email của em"
+    class="w-full border border-stone-300 rounded-xl px-4 py-2.5 mb-3 text-sm outline-none focus:border-yellow-500" />
+
+  <input id="auth-password" name="password" type="password" autocomplete="current-password"
+    placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)"
+    class="w-full border border-stone-300 rounded-xl px-4 py-2.5 mb-4 text-sm outline-none focus:border-yellow-500" />
+
+  <p id="auth-msg" class="text-xs text-center mb-3 text-red-500"></p>
+
+  <div class="flex gap-2">
+    <button type="submit" class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-amber-950 font-bold py-2.5 rounded-xl text-sm">
+      Đăng nhập
+    </button>
+    <button type="button" onclick="dangKy()" class="flex-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold py-2.5 rounded-xl text-sm">
+      Tạo tài khoản
+    </button>
+  </div>
+</form>
+</div>
+    <script>
+       
+    // 1. Kết nối tới Supabase
+const SUPABASE_URL = 'https://uuefssxubjtbqdmpjhmf.supabase.co'; //  #thay bằng url của tui
+const SUPABASE_ANON_KEY = 'sb_publishable_O3smHVRw6_kVFq8X0ilmaw_wfZbyNzb'; // <-- Thay bằng anon public key của tui
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Hàm Đăng ký tài khoản mới
+async function dangKy() {
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+  const msg = document.getElementById('auth-msg');
+
+  if (!email || password.length < 6) {
+    msg.className = 'text-xs text-center mb-3 text-red-500';
+    msg.innerText = 'Nhập email hợp lệ và mật khẩu từ 6 ký tự trở lên nhé!';
+    return;
+  }
+
+  msg.className = 'text-xs text-center mb-3 text-amber-700';
+  msg.innerText = 'Đang tạo tài khoản...';
+
+  const { data, error } = await supabaseClient.auth.signUp({ email, password });
+  if (error) {
+    msg.className = 'text-xs text-center mb-3 text-red-500';
+    msg.innerText = 'Lỗi: ' + error.message;
+  } else {
+    msg.className = 'text-xs text-center mb-3 text-green-600';
+    msg.innerText = 'Tạo thành công! Giờ em bấm "Đăng nhập" nhé.';
+  }
+}
+
+// Hàm Đăng nhập
+async function dangNhap() {
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+  const msg = document.getElementById('auth-msg');
+
+  msg.className = 'text-xs text-center mb-3 text-amber-700';
+  msg.innerText = 'Đang đăng nhập...';
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  if (error) {
+    msg.className = 'text-xs text-center mb-3 text-red-500';
+    msg.innerText = 'Lỗi: ' + error.message; // Hiện rõ lỗi thật để dễ kiểm tra
+  } else {
+    document.getElementById('auth-modal').classList.add('hidden');
+    document.getElementById('btn-auth-open').innerText = 'Xin chào, ' + email.split('@')[0];
+    console.log('Đăng nhập thành công:', data.user);
+    taiChuoiLua();
+  }
+}
+// 1. Hàm tải chuỗi lửa thật của user từ Supabase
+async function taiChuoiLua() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) return;
+
+  const { data: profile } = await supabaseClient
+    .from('profiles')
+    .select('streak_count')
+    .eq('id', user.id)
+    .single();
+
+  if (profile) {
+    console.log('Chuỗi lửa thật của bạn là:', profile.streak_count);
+    // Tìm phần tử đang hiển thị số lửa trên góc màn hình (nếu em có gắn id="streak-count")
+    const el = document.getElementById('streak-count');
+    if (el) el.innerText = profile.streak_count;
+  }
+}
+
+// 2. Hàm lưu kết quả buổi luyện tập + cộng chuỗi lửa
+async function luuKetQuaLuyenTap({ mode, topic, transcript, fillerCount, scores }) {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) {
+    alert('Em hãy đăng nhập để lưu điểm và chuỗi lửa nhé!');
+    return;
+  }
+
+  // Lưu vào bảng practice_sessions
+  const { error: errSession } = await supabaseClient
+    .from('practice_sessions')
+    .insert([{
+      user_id: user.id,
+      mode: mode,
+      topic: topic,
+      transcript: transcript,
+      filler_count: fillerCount,
+      score_fluency: scores.fluency,
+      score_pause: scores.pause,
+      score_body_language: scores.bodyLanguage,
+      score_conciseness: scores.conciseness
+    }]);
+
+  if (errSession) {
+    console.error('Lỗi lưu bài:', errSession.message);
+    return;
+  }
+
+  // Cập nhật chuỗi lửa vào bảng profiles
+  const today = new Date().toISOString().split('T')[0];
+  const { data: profile } = await supabaseClient
+    .from('profiles')
+    .select('streak_count, last_practice_date')
+    .eq('id', user.id)
+    .single();
+
+  let newStreak = 1;
+  if (profile) {
+    newStreak = (profile.last_practice_date === today)
+      ? profile.streak_count
+      : (profile.streak_count || 0) + 1;
+  }
+
+  await supabaseClient.from('profiles').upsert({
+    id: user.id,
+    streak_count: newStreak,
+    last_practice_date: today
+  });
+
+  console.log('Đã lưu bài & cập nhật chuỗi lửa thành công! 🔥', newStreak);
+  taiChuoiLua(); // Cập nhật lại số lửa trên giao diện ngay
+}
+// 2. Hàm kiểm tra xem đã kết nối thành công chưa (chỉ để test)
+async function testKetNoi() {
+  const { data, error } = await supabaseClient.from('profiles').select('*').limit(1);
+  if (error) {
+    console.error('Chưa kết nối được, lỗi là:', error.message);
+  } else {
+    console.log('Kết nối Supabase THÀNH CÔNG rồi nhé!', data);
+  }
+}
+testKetNoi();
+        /**
+         * ============================================================
+         * 1. ADAPTER "Ổ CẮM CHỜ" CHO VNPT AI (SmartVoice / LLM / TTS)
+         * ============================================================
+         * Vòng 1 (MVP): Chạy mock data + Web Speech API + phân tích JS thuần
+         * Vòng 2 (Khi có API Key từ VNPT): Chỉ cần thay ruột 3 hàm bên dưới!
+         */
+        const vnptAiAdapter = {
+            isConnected: false, // Đổi thành true khi gắn token VNPT ở Vòng 2
+            config: {
+                sttEndpoint: "https://api.idg.vnpt.vn/stt-service/v1/grpc/audio",
+                llmEndpoint: "https://api.idg.vnpt.vn/llm-service/v1/chat/completions",
+                ttsEndpoint: "https://api.idg.vnpt.vn/tts-service/v1/synthesis",
+            },
+
+            // Phân tích bài nói và trả về 4 tiêu chí + câu hỏi phản biện
+            async analyzePresentation(transcript, durationSec, mode, topicTitle) {
+                if (this.isConnected) {
+                    // TODO [Vòng 2]: Gọi fetch() tới VNPT LLM API tại đây
+                    // return await fetch(this.config.llmEndpoint, { ... });
+                }
+
+                // --- LOGIC PHÂN TÍCH THẬT BẰNG JS CHO BẢN DEMO VÒNG 1 ---
+                const fillerList = ['à', 'ừm', 'ừ', 'ờ', 'ơ', 'kiểu như là', 'kiểu như', 'thì là mà', 'thì là', 'nói chung là', 'cái kiểu'];
+                const lowerText = transcript.toLowerCase();
+                let fillerCount = 0;
+
+                // Highlight từ thừa trong văn bản
+                let highlighted = transcript;
+                const sortedFillers = [...fillerList].sort((a, b) => b.length - a.length);
+                sortedFillers.forEach(filler => {
+                    const regex = new RegExp(`(?<=^|[\\s,.!?])${filler}(?=$|[\\s,.!?])`, 'gi');
+                    const matches = highlighted.match(regex);
+                    if (matches) {
+                        fillerCount += matches.length;
+                        highlighted = highlighted.replace(regex, (m) => `<span class="inline-block px-1.5 py-0.5 mx-0.5 rounded-lg bg-rose-100 border border-rose-300 text-coralDark font-extrabold text-xs">${m}</span>`);
+                    }
+                });
+
+                const words = transcript.trim().split(/\s+/).filter(Boolean).length;
+                const minutes = Math.max(durationSec / 60, 0.35);
+                const wpm = Math.min(220, Math.max(85, Math.round(words / minutes)));
+
+                // Tính điểm 4 tiêu chí
+                const fluency = Math.max(55, Math.min(98, 94 - fillerCount * 6));
+                const pacing = wpm >= 115 && wpm <= 155 ? 88 : Math.max(62, 85 - Math.abs(wpm - 135) * 0.4);
+                const bodyLanguage = Math.min(95, 76 + (state.cameraActive ? 12 : 4));
+                const conciseness = words >= 25 && words <= 140 ? 86 : 74;
+                const overall = Math.round((fluency + pacing + bodyLanguage + conciseness) / 4);
+
+                const judgeQuestions = [
+                    `Bạn vừa nói về "${topicTitle}". Nếu chỉ còn đúng 15 giây để chốt lại thông điệp quan trọng nhất, bạn sẽ nói câu nào?`,
+                    `Trong phần trình bày vừa rồi, có một ý tưởng khá táo bạo. Bằng chứng thực tế nào khiến ban giám khảo tin tưởng điều đó?`,
+                    `Giả sử một bạn khán giả đứng lên phản đối quan điểm của bạn, bạn sẽ giữ bình tĩnh và mở đầu câu trả lời ra sao?`
+                ];
+
+                return {
+                    overall,
+                    wpm,
+                    fillerCount,
+                    highlighted,
+                    scores: [
+                        { label: 'Lưu loát (Fluency)', value: Math.round(fluency), color: 'bg-jade', tip: fillerCount > 2 ? 'Giảm bớt từ đệm "à, ừm" sẽ giúp câu nói sáng hơn rất nhiều.' : 'Nhịp nói rất trôi chảy và tự nhiên!' },
+                        { label: 'Ngắt nghỉ (Pacing)', value: Math.round(pacing), color: 'bg-sunny', tip: `Tốc độ khoảng ${wpm} từ/phút (Chuẩn đẹp: 120–150 từ/phút).` },
+                        { label: 'Ngôn ngữ cơ thể (Body Language)', value: Math.round(bodyLanguage), color: 'bg-amberWarm', tip: state.cameraActive ? 'Giữ ánh mắt nhìn camera và vai thả lỏng rất tốt!' : 'Mẹo: Bật camera để AI nhận diện biểu cảm khuôn mặt chính xác hơn.' },
+                        { label: 'Cách diễn đạt hay, ngắn gọn', value: Math.round(conciseness), color: 'bg-sky-500', tip: 'Cấu trúc rõ ý. Thử thêm 1 ví dụ đời thường để tăng sức thuyết phục.' }
+                    ],
+                    judgeQuestions
+                };
+            }
+        };
+
+        /**
+         * ============================================================
+         * 2. MASCOT SVG "TRẠNG NHÍ CỐNG QUỲNH"
+         * ============================================================
+         */
+        const mascotSVG = `
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+            <!-- Halo glow -->
+            <circle cx="60" cy="62" r="46" fill="#FEF3C7" opacity="0.7"/>
+            <!-- Body / Traditional Ao Dai (Vàng - Nâu cổ phục) -->
+            <path d="M32 108C32 88 44 78 60 78C76 78 88 88 88 108H32Z" fill="#F59E0B" stroke="#292524" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M52 78L60 95L68 78" fill="#FAF5EB" stroke="#292524" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Little Golden Scroll / Mic -->
+            <rect x="77" y="84" width="10" height="20" rx="5" transform="rotate(-18 77 84)" fill="#FACC15" stroke="#292524" stroke-width="2.5"/>
+            <circle cx="84" cy="83" r="6" fill="#292524"/>
+            <circle cx="82.5" cy="81.5" r="1.8" fill="#FACC15"/>
+            <!-- Head -->
+            <circle cx="60" cy="56" r="28" fill="#FFE6C7" stroke="#292524" stroke-width="3.5"/>
+            <!-- Cute rosy cheeks -->
+            <ellipse cx="42" cy="62" rx="5" ry="3.2" fill="#FDA4AF" opacity="0.75"/>
+            <ellipse cx="78" cy="62" rx="5" ry="3.2" fill="#FDA4AF" opacity="0.75"/>
+            <!-- Cheerful Eyes -->
+            <circle cx="49" cy="53" r="4" fill="#292524"/>
+            <circle cx="71" cy="53" r="4" fill="#292524"/>
+            <circle cx="50.5" cy="51.5" r="1.4" fill="#FFFFFF"/>
+            <circle cx="72.5" cy="51.5" r="1.4" fill="#FFFFFF"/>
+            <!-- Happy Smile -->
+            <path d="M52 63C55 68 65 68 68 63" stroke="#292524" stroke-width="3" stroke-linecap="round"/>
+            <!-- Traditional Scholar Cap (Khăn đóng / Mũ Trạng cách điệu) -->
+            <path d="M29 44C29 29 43 20 60 20C77 20 91 29 91 44H29Z" fill="#78350F" stroke="#292524" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M29 44C42 38 78 38 91 44" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
+            <!-- Cute Wing flaps of Scholar Cap -->
+            <ellipse cx="22" cy="38" rx="9" ry="4.5" transform="rotate(-10 22 38)" fill="#92400E" stroke="#292524" stroke-width="3"/>
+            <ellipse cx="98" cy="38" rx="9" ry="4.5" transform="rotate(10 98 38)" fill="#92400E" stroke="#292524" stroke-width="3"/>
+            <!-- Golden Emblem on Cap -->
+            <circle cx="60" cy="30" r="5.5" fill="#FACC15" stroke="#292524" stroke-width="2.5"/>
+        </svg>`;
+
+        function hydrateMascots() {
+            document.querySelectorAll('.mascot-slot').forEach(el => {
+                el.innerHTML = mascotSVG;
+            });
+        }
+
+        /**
+         * ============================================================
+         * 3. APP DATA & STATE
+         * ============================================================
+         */
+        const growthTopics = [
+            { id: 'g1', level: 'Dễ', color: 'emerald', title: 'Giới thiệu bản thân trong 60 giây thật ấn tượng', hint: 'Nói tên, 1 điểm mạnh nổi bật và điều bạn thích nhất.', done: true },
+            { id: 'g2', level: 'Dễ', color: 'emerald', title: 'Món ăn quê hương khiến bạn tự hào nhất', hint: 'Kể 1 kỷ niệm nhỏ gắn với món ăn đó để tạo cảm xúc.', done: true },
+            { id: 'g3', level: 'Trung bình', color: 'amber', title: 'Kể về một lần bạn vượt qua sự rụt rè', hint: 'Dùng cấu trúc: Trước kia -> Bước ngoặt -> Hiện tại.', done: false, current: true },
+            { id: 'g4', level: 'Trung bình', color: 'amber', title: 'Học sinh có nên dùng AI khi làm bài tập về nhà?', hint: 'Nêu rõ quan điểm cá nhân và đưa ra 2 lý do ngắn gọn.', done: false },
+            { id: 'g5', level: 'Khó', color: 'rose', title: 'Thuyết phục ban giám khảo đầu tư cho ý tưởng của bạn trong 1 phút', hint: 'Mở đầu bằng một con số hoặc câu hỏi gây tò mò.', done: false },
+        ];
+
+        const crisisDrills = [
+            { id: 'c1', icon: '⚡', title: 'Quên lời ngay giữa sân khấu', badge: 'Tình huống sự cố', desc: 'Tập kỹ thuật dừng 2 giây, mỉm cười và nối ý mượt mà.', alert: 'SỰ CỐ: Bạn bỗng nhiên quên mất câu tiếp theo! Hãy giữ bình tĩnh và tiếp tục.' },
+            { id: 'c2', icon: '🎙️', title: 'Micro bị mất tiếng / rè đột ngột', badge: 'Tình huống sự cố', desc: 'Tương tác với khán giả trong lúc chờ kỹ thuật đổi mic.', alert: 'SỰ CỐ: Micro vừa tắt tiếng! Hãy nói to rõ và giữ bầu không khí vui vẻ.' },
+            { id: 'c3', icon: '🖥️', title: 'Slide thuyết trình bị lỗi font / đứng máy', badge: 'Tình huống sự cố', desc: 'Thuyết trình chay không phụ thuộc vào màn hình.', alert: 'SỰ CỐ: Máy chiếu vừa mất tín hiệu! Hãy tự tin tiếp tục bằng lời nói.' },
+            { id: 'c4', icon: '❓', title: 'Giám khảo / Khán giả hỏi xoáy', badge: 'Phản biện 1:1', desc: 'Trả lời câu hỏi hóc búa mà không bị mất bình tĩnh.', alert: 'CÂU HỎI XOÁY: “Ý tưởng này giống các app khác rồi, có gì mới đâu?”' },
+        ];
+
+        const sampleTranscript = `Xin chào ban giám khảo, à hôm nay em rất vui khi được giới thiệu về dự án Cống Quỳnh. Thật ra thì, ừm, rất nhiều bạn học sinh giống như em khi đứng trước đám đông thường bị run và nói kiểu như là bị lắp bắp. Nhờ luyện tập mỗi ngày với chế độ Growth Daily, em đã biết cách ngắt nghỉ đúng chỗ, thì là mà giữ được ánh mắt tự tin hơn. Em tin rằng ai cũng có thể nói hay nếu được rèn luyện đúng cách ạ!`;
+
+        const state = {
+            currentScreen: 'home',
+            mode: 'growth', // 'growth' | 'debate'
+            selectedEnv: 'stage',
+            currentTopic: growthTopics[2],
+            isRecording: false,
+            timerSeconds: 0,
+            timerInterval: null,
+            recognition: null,
+            transcript: '',
+            cameraActive: false,
+            stream: null,
+            streak: 7,
+            xp: 420,
+            reminderOn: true,
+            recapSlide: 0,
+            judgeQuestions: [],
+            judgeQuestionIdx: 0
+        };
+
+        /**
+         * ============================================================
+         * 4. NAVIGATION & RENDERING
+         * ============================================================
+         */
+        function navigate(screenId) {
+            const screens = ['home', 'growth', 'debate', 'practice', 'results'];
+            screens.forEach(s => {
+                document.getElementById(`screen-${s}`).classList.add('hidden');
+            });
+            document.getElementById(`screen-${screenId}`).classList.remove('hidden');
+            state.currentScreen = screenId;
+
+            // Highlight Desktop Nav
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.nav === screenId;
+                btn.className = active
+                    ? 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-colors bg-beige text-charcoal border-2 border-sunny'
+                    : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-colors text-stoneSoft hover:bg-cream border-2 border-transparent';
+            });
+
+            // Highlight Mobile Nav
+            document.querySelectorAll('.nav-btn-mob').forEach(btn => {
+                const active = btn.dataset.nav === screenId;
+                btn.className = active
+                    ? 'nav-btn-mob flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-amberDeep font-extrabold'
+                    : 'nav-btn-mob flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-stoneSoft font-bold';
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderGrowthPath() {
+            const container = document.getElementById('growth-path-list');
+            container.innerHTML = growthTopics.map((topic, idx) => {
+                const offsetClass = idx % 2 === 0 ? 'sm:mr-auto sm:ml-4' : 'sm:ml-auto sm:mr-4';
+                const badgeColor = topic.color === 'emerald'
+                    ? 'bg-emerald-100 text-jadeDark'
+                    : topic.color === 'amber'
+                        ? 'bg-amber-100 text-amberDeep'
+                        : 'bg-rose-100 text-coralDark';
+                const circleBg = topic.done
+                    ? 'bg-jade border-jadeDark text-white'
+                    : topic.current
+                        ? 'bg-sunny border-sunnyDark text-charcoal ring-4 ring-sunny/40'
+                        : 'bg-white border-beigeDark text-stoneSoft';
+
+                return `
+                <button onclick="openPractice('growth', '${topic.id}')" class="w-full sm:w-[88%] ${offsetClass} flex items-center gap-4 p-3.5 rounded-2xl bg-white border-2 ${topic.current ? 'border-sunny' : 'border-beigeDark'} border-b-4 hover:scale-[1.01] transition-transform text-left">
+                    <div class="w-14 h-14 rounded-full border-b-4 ${circleBg} flex items-center justify-center font-display font-black text-xl shrink-0">
+                        ${topic.done ? '✓' : idx + 1}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeColor}">${topic.level}</span>
+                            ${topic.current ? '<span class="text-[10px] font-extrabold text-amberDeep">★ Bài hôm nay</span>' : ''}
+                        </div>
+                        <h4 class="font-display font-extrabold text-sm text-charcoal leading-snug">${topic.title}</h4>
+                    </div>
+                    <span class="text-amberDeep font-black text-lg shrink-0">→</span>
+                </button>`;
+            }).join('');
+        }
+
+        function renderCrisisList() {
+            const container = document.getElementById('crisis-list');
+            container.innerHTML = crisisDrills.map(drill => `
+                <button onclick="openPractice('debate', '${drill.id}')" class="card-3d p-4 text-left hover:border-coral transition-all group">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="text-2xl">${drill.icon}</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-coralDark text-[10px] font-extrabold">${drill.badge}</span>
+                    </div>
+                    <h4 class="font-display font-black text-sm text-charcoal mb-1 group-hover:text-coralDark">${drill.title}</h4>
+                    <p class="text-xs text-stoneSoft leading-relaxed">${drill.desc}</p>
+                </button>
+            `).join('');
+        }
+
+        function selectEnv(envId) {
+            state.selectedEnv = envId;
+            document.querySelectorAll('.env-card').forEach(el => {
+                el.classList.remove('border-sunny', 'bg-amber-50/60');
+            });
+            document.getElementById(`env-${envId}`).classList.add('border-sunny', 'bg-amber-50/60');
+            showToast('Đã chọn không gian: ' + (envId === 'stage' ? 'Sân khấu lớn' : envId === 'boardroom' ? 'Phòng họp' : 'Bàn giám khảo 1:1'));
+        }
+
+        function startQuickPractice() {
+            openPractice('growth', growthTopics[2].id);
+        }
+
+        function pickRandomTopic() {
+            const rand = growthTopics[Math.floor(Math.random() * growthTopics.length)];
+            openPractice('growth', rand.id);
+        }
+
+        function toggleReminder() {
+            state.reminderOn = !state.reminderOn;
+            const btn = document.getElementById('reminder-toggle');
+            const knob = document.getElementById('reminder-knob');
+            if (state.reminderOn) {
+                btn.classList.replace('bg-stone-300', 'bg-jade');
+                knob.classList.add('translate-x-6');
+                showToast('Đã bật nhắc nhở luyện nói lúc 20:00 mỗi ngày! 🔔');
+            } else {
+                btn.classList.replace('bg-jade', 'bg-stone-300');
+                knob.classList.remove('translate-x-6');
+                showToast('Đã tắt nhắc nhở hằng ngày.');
+            }
+        }
+
+        /**
+         * ============================================================
+         * 5. PRACTICE ROOM (CAMERA, MIC, WEB SPEECH, AMBIENT AUDIO)
+         * ============================================================
+         */
+        function openPractice(mode, itemId) {
+            state.mode = mode;
+            state.transcript = '';
+            state.timerSeconds = 0;
+            updateTimerUI();
+
+            document.getElementById('live-transcript').innerHTML = 'Bấm <strong>"Bắt đầu nói"</strong> để micro thu giọng của bạn, hoặc bấm <strong>"Dùng bài nói mẫu"</strong> để giám khảo test nhanh nhé!';
+            document.getElementById('live-transcript').classList.add('italic', 'text-stoneSoft');
+
+            const badge = document.getElementById('practice-mode-badge');
+            const crisisBanner = document.getElementById('crisis-alert-banner');
+            const ambientPanel = document.getElementById('ambient-panel');
+
+            if (mode === 'growth') {
+                const topic = growthTopics.find(t => t.id === itemId) || growthTopics[0];
+                state.currentTopic = topic;
+                badge.textContent = '🌱 Growth Daily';
+                document.getElementById('practice-topic-level').textContent = `Chủ đề • Mức độ ${topic.level}`;
+                document.getElementById('practice-topic-title').textContent = topic.title;
+                document.getElementById('practice-topic-hint').textContent = `Gợi ý: ${topic.hint}`;
+                crisisBanner.classList.add('hidden');
+                ambientPanel.classList.add('hidden');
+            } else {
+                const drill = crisisDrills.find(d => d.id === itemId) || crisisDrills[0];
+                state.currentTopic = drill;
+                badge.textContent = '🎤 Pro Debate';
+                document.getElementById('practice-topic-level').textContent = `Pro Debate • ${drill.badge}`;
+                document.getElementById('practice-topic-title').textContent = drill.title;
+                document.getElementById('practice-topic-hint').textContent = drill.desc;
+                crisisBanner.classList.remove('hidden');
+                document.getElementById('crisis-alert-text').textContent = drill.alert;
+                ambientPanel.classList.remove('hidden');
+            }
+
+            navigate('practice');
+        }
+
+        function exitPractice() {
+            stopRecording();
+            stopCamera();
+            navigate('home');
+        }
+
+        async function requestCameraAccess() {
+            if (state.cameraActive) {
+                stopCamera();
+                showToast('Đã tắt camera.');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                state.stream = stream;
+                const video = document.getElementById('camera-video');
+                video.srcObject = stream;
+                video.classList.remove('hidden');
+                document.getElementById('camera-fallback').classList.add('hidden');
+                state.cameraActive = true;
+                document.getElementById('live-eye-status').textContent = 'Đang theo dõi';
+                showToast('Đã bật Camera thành công! AI đang quan sát ánh mắt & tư thế.');
+            } catch (err) {
+                showToast('Trình duyệt chưa cấp quyền Camera. Vẫn dùng chế độ mô phỏng bình thường nhé!');
+            }
+        }
+
+        function stopCamera() {
+            if (state.stream) {
+                state.stream.getTracks().forEach(t => t.stop());
+                state.stream = null;
+            }
+            const video = document.getElementById('camera-video');
+            video.classList.add('hidden');
+            document.getElementById('camera-fallback').classList.remove('hidden');
+            state.cameraActive = false;
+            document.getElementById('live-eye-status').textContent = 'Sẵn sàng';
+        }
+
+        function toggleRecording() {
+            if (state.isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        }
+
+        function startRecording() {
+            state.isRecording = true;
+            document.getElementById('btn-record-text').textContent = 'Tạm dừng';
+            document.getElementById('btn-record-icon').textContent = '⏹️';
+            document.getElementById('btn-record').classList.replace('btn-sunny', 'btn-coral');
+            document.getElementById('rec-badge').classList.remove('hidden');
+            document.getElementById('waveform').classList.remove('hidden');
+            document.getElementById('waveform').classList.add('flex');
+
+            state.timerInterval = setInterval(() => {
+                state.timerSeconds++;
+                updateTimerUI();
+            }, 1000);
+
+            // Web Speech API (vi-VN)
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecognition) {
+                try {
+                    const rec = new SpeechRecognition();
+                    rec.lang = 'vi-VN';
+                    rec.continuous = true;
+                    rec.interimResults = true;
+                    rec.onresult = (event) => {
+                        let finalText = '';
+                        for (let i = 0; i < event.results.length; i++) {
+                            finalText += event.results[i][0].transcript + ' ';
+                        }
+                        state.transcript = finalText.trim();
+                        const box = document.getElementById('live-transcript');
+                        box.classList.remove('italic', 'text-stoneSoft');
+                        box.classList.add('text-charcoal', 'font-medium');
+                        box.textContent = state.transcript;
+                    };
+                    rec.onerror = () => {
+                        showToast('Không nhận được micro. Bạn có thể bấm "Dùng bài nói mẫu" để demo!');
+                    };
+                    rec.start();
+                    state.recognition = rec;
+                } catch (e) {
+                    showToast('Micro chưa sẵn sàng. Bạn bấm "Dùng bài nói mẫu" nhé!');
+                }
+            } else {
+                showToast('Trình duyệt không hỗ trợ Web Speech API. Hãy bấm "Dùng bài nói mẫu" để demo!');
+            }
+        }
+
+        function stopRecording() {
+            state.isRecording = false;
+            clearInterval(state.timerInterval);
+            if (state.recognition) {
+                try { state.recognition.stop(); } catch (e) {}
+                state.recognition = null;
+            }
+            const btn = document.getElementById('btn-record');
+            if (btn) {
+                btn.classList.remove('btn-coral');
+                btn.classList.add('btn-sunny');
+                document.getElementById('btn-record-text').textContent = 'Bắt đầu nói';
+                document.getElementById('btn-record-icon').textContent = '🎙️';
+            }
+            document.getElementById('rec-badge')?.classList.add('hidden');
+            const wf = document.getElementById('waveform');
+            if (wf) { wf.classList.add('hidden'); wf.classList.remove('flex'); }
+        }
+
+        function updateTimerUI() {
+            const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+            const s = String(state.timerSeconds % 60).padStart(2, '0');
+            document.getElementById('practice-timer').textContent = `${m}:${s}`;
+        }
+
+        function useSampleTranscript() {
+            state.transcript = sampleTranscript;
+            state.timerSeconds = 32;
+            updateTimerUI();
+            const box = document.getElementById('live-transcript');
+            box.classList.remove('italic', 'text-stoneSoft');
+            box.classList.add('text-charcoal', 'font-medium');
+            box.textContent = sampleTranscript;
+            showToast('Đã nạp bài nói mẫu (có sẵn vài từ thừa để AI soi)! ✨');
+        }
+
+        // Subtle synthesized ambient sounds using Web Audio API (no external URLs needed)
+        function playAmbientSound(type) {
+            const status = document.getElementById('ambient-status');
+            status.classList.remove('hidden');
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+
+                if (type === 'glitch') {
+                    status.textContent = '⚡ Sự cố mic: Rè đột ngột!';
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(); osc.stop(ctx.currentTime + 0.6);
+                } else {
+                    status.textContent = type === 'applause' ? '👏 Tiếng khán giả vỗ tay!' : '🔊 Tiếng xào xạc hội trường...';
+                    const bufferSize = ctx.sampleRate * 1.2;
+                    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+                    const noise = ctx.createBufferSource();
+                    noise.buffer = buffer;
+                    const filter = ctx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.value = type === 'applause' ? 1200 : 400;
+                    const gain = ctx.createGain();
+                    gain.gain.setValueAtTime(type === 'applause' ? 0.08 : 0.04, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
+                    noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+                    noise.start();
+                }
+            } catch (e) {}
+
+            setTimeout(() => status.classList.add('hidden'), 2200);
+        }
+
+        /**
+         * ============================================================
+         * 6. SCORING & RESULTS + TTS Q&A
+         * ============================================================
+         */
+        async function analyzeSpeech() {
+            stopRecording();
+            if (!state.transcript.trim()) {
+                useSampleTranscript();
+            }
+
+            const overlay = document.getElementById('loading-overlay');
+            overlay.classList.remove('hidden');
+
+            await new Promise(r => setTimeout(r, 1100));
+            const result = await vnptAiAdapter.analyzePresentation(
+                state.transcript,
+                state.timerSeconds || 30,
+                state.mode,
+                state.currentTopic.title
+            );
+            overlay.classList.add('hidden');
+
+            // Update Gamification XP
+            state.xp += 35;
+            document.getElementById('stat-xp').textContent = state.xp;
+
+            // Populate UI
+            document.getElementById('result-overall').textContent = result.overall;
+            document.getElementById('filler-count-badge').textContent = `${result.fillerCount} từ thừa`;
+            document.getElementById('wpm-badge').textContent = `${result.wpm} từ/phút`;
+            document.getElementById('highlighted-transcript').innerHTML = result.highlighted;
+
+            state.judgeQuestions = result.judgeQuestions;
+            state.judgeQuestionIdx = 0;
+            document.getElementById('judge-question-text').textContent = `“${state.judgeQuestions[0]}”`;
+
+            const barsContainer = document.getElementById('criteria-bars');
+            barsContainer.innerHTML = result.scores.map(item => `
+                <div>
+                    <div class="flex justify-between text-xs font-extrabold mb-1">
+                        <span class="text-charcoal">${item.label}</span>
+                        <span class="text-amberDeep">${item.value}/100</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-beige rounded-full overflow-hidden">
+                        <div class="h-full ${item.color} rounded-full score-fill" style="width: 0%" data-target="${item.value}%"></div>
+                    </div>
+                    <p class="text-[11px] text-stoneSoft mt-1">${item.tip}</p>
+                </div>
+            `).join('');
+
+            navigate('results');
+            setTimeout(() => {
+                document.querySelectorAll('.score-fill').forEach(bar => {
+                    bar.style.width = bar.dataset.target;
+                });
+            }, 80);
+        }
+
+        function speakJudgeQuestion() {
+            const text = document.getElementById('judge-question-text').textContent;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'vi-VN';
+                utter.rate = 0.98;
+                window.speechSynthesis.speak(utter);
+                showToast('🔊 Đang đọc câu hỏi từ Giám khảo AI...');
+            } else {
+                showToast('Trình duyệt chưa hỗ trợ đọc giọng nói TTS.');
+            }
+        }
+
+        function nextJudgeQuestion() {
+            state.judgeQuestionIdx = (state.judgeQuestionIdx + 1) % state.judgeQuestions.length;
+            document.getElementById('judge-question-text').textContent = `“${state.judgeQuestions[state.judgeQuestionIdx]}”`;
+        }
+
+        function replyToJudge() {
+            openPractice('debate', 'c4');
+        }
+
+        function retryPractice() {
+            openPractice(state.mode, state.currentTopic.id);
+        }
+
+        /**
+         * ============================================================
+         * 7. MONTHLY RECAP STORY SIMULATOR
+         * ============================================================
+         */
+        const recapSlides = [
+            {
+                badge: 'Ngày 1 → Ngày 30',
+                title: 'Từ thừa giảm tới 68%! 🎉',
+                desc: 'Ngày đầu tiên bạn dùng 14 lần "à, ừm". Đến cuối tháng 12, con số này chỉ còn 4 lần mỗi bài!',
+                statA: 'Ngày 1: 14 từ thừa',
+                statB: 'Ngày 30: 4 từ thừa',
+                emoji: '📉'
+            },
+            {
+                badge: 'Ngôn ngữ cơ thể & Camera',
+                title: 'Ánh mắt tự tin hơn hẳn! 👀',
+                desc: 'Tỉ lệ nhìn thẳng vào ống kính tăng từ 42% lên 89%. Nụ cười mở đầu xuất hiện đều đặn hơn.',
+                statA: 'Ngày 1: 42% giao tiếp mắt',
+                statB: 'Ngày 30: 89% tự tin',
+                emoji: '🎥'
+            },
+            {
+                badge: 'Kỷ lục chuỗi tháng 12',
+                title: '18 ngày giữ lửa cùng Cống Quỳnh 🔥',
+                desc: 'Video ghép hành trình từ ngày đầu đến hôm nay đã sẵn sàng (Tính năng xuất MP4 sẽ kết nối API server ở Vòng 2).',
+                statA: 'Tổng: 420 XP',
+                statB: 'Xếp hạng: Trạng Nhí Bạc',
+                emoji: '🏆'
+            }
+        ];
+
+        function openRecap() {
+            state.recapSlide = 0;
+            document.getElementById('recap-modal').classList.remove('hidden');
+            renderRecapSlide();
+        }
+
+        function closeRecap() {
+            document.getElementById('recap-modal').classList.add('hidden');
+        }
+
+        function renderRecapSlide() {
+            const s = recapSlides[state.recapSlide];
+            document.getElementById('recap-slide-content').innerHTML = `
+                <div class="w-20 h-20 rounded-3xl bg-sunny/20 border-2 border-sunny flex items-center justify-center text-4xl animate-bounce">${s.emoji}</div>
+                <span class="px-3 py-1 rounded-full bg-white/10 text-sunny text-xs font-extrabold">${s.badge}</span>
+                <h3 class="font-display font-black text-2xl leading-tight">${s.title}</h3>
+                <p class="text-sm text-stone-300 leading-relaxed max-w-xs">${s.desc}</p>
+                <div class="w-full grid grid-cols-2 gap-2.5 pt-2">
+                    <div class="p-3 rounded-2xl bg-white/10 text-xs font-bold text-stone-300">${s.statA}</div>
+                    <div class="p-3 rounded-2xl bg-sunny text-charcoal text-xs font-black">${s.statB}</div>
+                </div>
+            `;
+            document.getElementById('recap-counter').textContent = `${state.recapSlide + 1} / ${recapSlides.length}`;
+            document.getElementById('recap-next-btn').textContent = state.recapSlide === recapSlides.length - 1 ? 'Hoàn tất ✓' : 'Tiếp →';
+            recapSlides.forEach((_, idx) => {
+                document.getElementById(`recap-bar-${idx}`).style.width = idx <= state.recapSlide ? '100%' : '0%';
+            });
+        }
+
+        function nextRecapSlide() {
+            if (state.recapSlide < recapSlides.length - 1) {
+                state.recapSlide++;
+                renderRecapSlide();
+            } else {
+                closeRecap();
+            }
+        }
+
+        function prevRecapSlide() {
+            if (state.recapSlide > 0) {
+                state.recapSlide--;
+                renderRecapSlide();
+            }
+        }
+
+        /**
+         * ============================================================
+         * 8. TOAST UTILITY & INIT
+         * ============================================================
+         */
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            hydrateMascots();
+            renderGrowthPath();
+            renderCrisisList();
+        });
+    </script>
+    
+</body>
+</html>
